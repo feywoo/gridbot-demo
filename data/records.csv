@@ -1,0 +1,4 @@
+timestamp,map,bot_a,bot_b,score_a,score_b,hp_a,hp_b,turns,winner
+2026-12-07 20:15:10,Crossfire Arena,Hunter-Alpha,Guardian-Bot,145,60,75,0,18,Hunter-Alpha (A)
+2026-12-07 21:02:44,Laser Corridor,Raider-Beta,Guardian-Bot,130,90,50,0,22,Raider-Beta (A)
+2026-12-07 22:30:19,Crossfire Arena,Guardian-Bot,Raider-Beta,75,115,25,60,30,Raider-Beta (B)

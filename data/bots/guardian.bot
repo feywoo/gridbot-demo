@@ -1,0 +1,35 @@
+; 策略名称: Guardian (哨卫型 — 稳健蓄能与定点狙击)
+NAME: Guardian-Bot
+
+patrol:
+    AIM R1
+    JGT R1, 0, snipe
+
+    SCAN R0
+    JEQ R0, 1, pivot
+    JEQ R0, 3, pivot
+
+    STAT R3, EN
+    JLT R3, 35, power_up
+    MOVE
+    JMP patrol
+
+snipe:
+    STAT R3, EN
+    JLT R3, 12, power_up
+    FIRE
+    JMP patrol
+
+power_up:
+    WAIT
+    JMP patrol
+
+pivot:
+    RADAR R2
+    JEQ R2, 3, pivot_left
+    TURN RIGHT
+    JMP patrol
+
+pivot_left:
+    TURN LEFT
+    JMP patrol

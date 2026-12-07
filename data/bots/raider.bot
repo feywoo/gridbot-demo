@@ -1,0 +1,46 @@
+; 策略名称: Raider (游骑兵 — 巡航控能与机动反击)
+NAME: Raider-Beta
+
+start:
+    AIM R1                  ; 视线锁定检测
+    JGT R1, 0, engage
+
+    STAT R3, EN             ; 检查能量储备
+    JLT R3, 20, rest_up
+
+    SCAN R0                 ; 检查前方1格地形
+    JEQ R0, 1, evade_left   ; 遇墙左转机动
+    JEQ R0, 3, evade_right  ; 遇陷阱右转规避
+    JEQ R0, 4, engage       ; 贴脸遭遇直接交火
+
+    MOVE
+    RADAR R2                ; 移动后校准下次朝向
+    JEQ R2, 1, steer_r
+    JEQ R2, 3, steer_l
+    JMP start
+
+engage:
+    STAT R3, EN
+    JLT R3, 12, rest_up
+    FIRE
+    JMP start
+
+rest_up:
+    WAIT
+    JMP start
+
+evade_left:
+    TURN LEFT
+    JMP start
+
+evade_right:
+    TURN RIGHT
+    JMP start
+
+steer_r:
+    TURN RIGHT
+    JMP start
+
+steer_l:
+    TURN LEFT
+    JMP start

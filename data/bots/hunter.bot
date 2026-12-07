@@ -1,0 +1,48 @@
+; 策略名称: Hunter (猎手型 — 主动追踪锁敌与避障)
+NAME: Hunter-Alpha
+
+loop:
+    AIM R1                  ; R1 = 视线内敌机距离 (0=未锁定)
+    JGT R1, 0, try_fire     ; 若锁定敌机，准备开火
+
+    SCAN R0                 ; R0 = 正前方1格 (0空/1墙/2电池/3陷阱/4敌)
+    JEQ R0, 2, step_fwd     ; 正前有能量块，优先拾取
+    JEQ R0, 1, avoid_obs    ; 正前是墙体，转向绕行
+    JEQ R0, 3, avoid_obs    ; 正前是陷阱，转向避险
+
+    RADAR R2                ; R2 = 敌机相对方位 (0前/1右/2后/3左)
+    JEQ R2, 1, turn_r
+    JEQ R2, 3, turn_l
+    JEQ R2, 2, turn_b
+
+step_fwd:
+    MOVE
+    JMP loop
+
+try_fire:
+    STAT R3, EN             ; R3 = 当前能量
+    JLT R3, 12, charge      ; 能量不足12则原地蓄能
+    FIRE
+    JMP loop
+
+charge:
+    WAIT
+    JMP loop
+
+avoid_obs:
+    RADAR R2
+    JEQ R2, 3, turn_l
+    TURN RIGHT
+    JMP loop
+
+turn_r:
+    TURN RIGHT
+    JMP loop
+
+turn_l:
+    TURN LEFT
+    JMP loop
+
+turn_b:
+    TURN RIGHT
+    JMP loop
